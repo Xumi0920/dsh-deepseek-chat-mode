@@ -23,6 +23,10 @@ Only these judgments cannot be checked mechanically:
 5. **Privacy.** Read only the public share the user provided or the conversation
    currently on screen. Never touch unrelated storage or credentials, and add no
    telemetry. (The privacy lint blocks obvious patterns; the judgment is yours.)
-6. **Human docs.** README/ROADMAP/CHANGELOG are user-facing, not agent
-   instructions. When a rule becomes checkable, move it into
-   `test/repo.test.mjs` and delete the prose that duplicated it.
+6. **Docs stay human-facing and minimal.** README/CHANGELOG are user docs and
+   SECURITY is the vulnerability-reporting surface; they are not agent
+   instructions. A 2026-12-04 blinded ablation found no objective benefit from
+   extra agent-facing docs (all conditions solved both tasks), so the old
+   CONTRIBUTING/ROADMAP/verification docs were deleted and a docs-budget check in
+   `test/repo.test.mjs` blocks them from returning. When a rule becomes checkable,
+   move it into `test/repo.test.mjs` and delete the prose that duplicated it.

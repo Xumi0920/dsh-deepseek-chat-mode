@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.1 — agent-text audit
+
+- Executable repository contract in `test/repo.test.mjs`: package/bundle identity,
+  route prefix, dependency freedom, network allowlist, privacy lint, synthetic
+  fixture, docs links, locale metadata, brand-slot priority, chat-tab reuse,
+  tool contract, CI/publish surface and version/CHANGELOG parity.
+- Pre-registered blinded ablation (3 conditions × 3 isolated replicates, hidden
+  probes + separate judge) found no objective score benefit from extra
+  agent-facing docs; pruned the prose into checks and added a docs-budget lint.
+- Added permanent regression tests for share title/model-type whitespace
+  normalization (a failure mode surfaced by the ablation's hidden probes).
+- Removed CONTRIBUTING/ROADMAP/verification docs; README/AGENTS/SECURITY keep only
+  user-facing, security and non-automatable judgment content.
+
 ## 0.7.0 — first public release
 
 Initial open-source release of the DeepSeek Chat mode for DeepSeek Harness.

@@ -213,6 +213,35 @@ test('AGENTS.md exists, is minimal, and carries the non-automatable rules', () =
 });
 
 /* ------------------------------------------------------------------ */
+/* 8b. Documentation budget (prune decision turned into a check)      */
+/* ------------------------------------------------------------------ */
+
+test('agent-facing documentation budget holds', () => {
+  const rootDocs = new Set([
+    'AGENTS.md', 'README.md', 'SECURITY.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md',
+  ]);
+  for (const file of listFiles()) {
+    if (!/\.md$/.test(file)) continue;
+    if (!file.includes('/')) {
+      assert.ok(rootDocs.has(file), `unexpected root doc: ${file}; put rules in checks, not prose`);
+    } else {
+      assert.ok(
+        file.startsWith('docs/audit/'),
+        `unexpected prose doc: ${file} (only audit reports may live under docs/)`,
+      );
+    }
+  }
+  for (const pruned of ['CONTRIBUTING.md', 'ROADMAP.md', 'docs/verification.md']) {
+    assert.ok(
+      !exists(pruned),
+      `${pruned} was pruned by the 2026-12-04 documentation ablation; do not re-add prose`,
+    );
+  }
+  assert.ok(Buffer.byteLength(read('README.md'), 'utf8') <= 8192, 'README must stay a short user doc');
+  assert.ok(Buffer.byteLength(read('SECURITY.md'), 'utf8') <= 4096, 'SECURITY must stay a policy doc');
+});
+
+/* ------------------------------------------------------------------ */
 /* 9. Localized display metadata is complete                          */
 /* ------------------------------------------------------------------ */
 

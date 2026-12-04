@@ -558,3 +558,52 @@ test('buildSeedPrompt: 空 share 也能生成带默认标题的 prompt', () => {
   assert.ok(!prompt.includes('分享链接：'));
   assert.ok(prompt.includes('请把这段对话作为任务背景'));
 });
+
+/* ------------------------------------------------------------------ */
+/* 白空格归一化回归（2026-12-04 消融实验隐藏探针转正的永久测试）        */
+/* ------------------------------------------------------------------ */
+
+/** 构造只关心 title/model_type 的信封。 */
+function whitespaceEnvelope(title, modelType) {
+  return {
+    code: 0,
+    msg: '',
+    data: {
+      biz_code: 0,
+      biz_msg: '',
+      biz_data: {
+        title,
+        model_type: modelType,
+        messages: [
+          { role: 'USER', fragments: [{ type: 'REQUEST', content: '请总结这段对话' }] },
+          { role: 'ASSISTANT', fragments: [{ type: 'RESPONSE', content: '好的，这是总结。' }] },
+        ],
+      },
+    },
+  };
+}
+
+async function fetchWithWhitespace(title, modelType) {
+  return fetchShare('probeShareId001', {
+    fetchImpl: async () => makeResponse(whitespaceEnvelope(title, modelType)),
+  });
+}
+
+test('fetchShare: title/modelType 首尾空白被归一化', async () => {
+  const share = await fetchWithWhitespace('  Shared Conversation  ', '  default  ');
+  assert.equal(share.title, 'Shared Conversation');
+  assert.equal(share.modelType, 'default');
+  assert.ok(share.markdown.startsWith('# Shared Conversation\n'), 'markdown heading must be clean');
+  assert.ok(!share.markdown.startsWith('#   '), 'markdown heading must not keep padding');
+  const prompt = buildSeedPrompt(share);
+  assert.ok(prompt.includes('标题：Shared Conversation'), 'seed prompt must use trimmed title');
+  assert.ok(!prompt.includes('标题：  '), 'seed prompt must not keep padding');
+});
+
+test('fetchShare: 纯空白 title/modelType 走默认值', async () => {
+  const share = await fetchWithWhitespace(' \t\n ', '   ');
+  assert.equal(share.title, DEFAULT_SHARE_TITLE);
+  assert.equal(share.modelType, null);
+  const prompt = buildSeedPrompt(share);
+  assert.ok(prompt.includes(`标题：${DEFAULT_SHARE_TITLE}`));
+});

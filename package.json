@@ -1,6 +1,6 @@
 {
   "name": "@xumi0920/dsh-deepseek-chat-mode",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Chat ⇄ Work mode switch for DeepSeek Harness: open the DeepSeek web chat in a full-screen right-sidebar tab and hand the conversation off as a new DSH task.",
   "license": "MIT",
   "author": "Xumi0920",
