@@ -20,4 +20,5 @@ Initial open-source release of the DeepSeek Chat mode for DeepSeek Harness.
   for any public DeepSeek share link.
 - Official brand artwork is embedded with attribution (see
   `THIRD_PARTY_NOTICES.md`); the bundled fixture is synthetic test data.
-- 34 offline unit tests; diagnostics endpoint for UI mount verification.
+- Offline unit tests; diagnostics endpoint for UI mount verification.
+

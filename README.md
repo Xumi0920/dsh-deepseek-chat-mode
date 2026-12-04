@@ -27,16 +27,6 @@ ChatGPT / Codex 这类产品里，"聊天"和"干活"是同一个工作台的两
 - **分享链接也支持**：粘贴公开分享链接（或整段正文）→ 预览 → 一键建任务；Agent 也可以直接
   调用 `deepseek_share_import` 工具。
 
-## 功能
-
-| 功能 | 入口 |
-| --- | --- |
-| Chat ⇄ Work 模式切换（蓝色铭牌、页签复用） | 左上角品牌区 |
-| 全屏 DeepSeek 网页对话 | 点品牌区 |
-| 用当前对话新建 DSH 任务（自动抓取 + 自动跳转） | 聊天页底部悬浮条 |
-| 分享链接 / 粘贴正文导入任务 | 悬浮条「分享链接导入」 |
-| Agent 工具 `deepseek_share_import` | 任意 DSH 会话中让 Agent 调用 |
-
 ## 安装
 
 > 预览发布。需要 **DSH Desktop profile**（全屏内嵌网页依赖官方右侧栏浏览器包）。
@@ -113,19 +103,8 @@ ChatGPT / Codex 这类产品里，"聊天"和"干活"是同一个工作台的两
 
 ## 工作原理
 
-- **Host 半**（`index.js`）
-  - 解析并抓取公开分享链接（`GET https://chat.deepseek.com/api/v0/share/content`，无需登录）；
-  - 提供同源 JSON 路由：解析预览、创建任务、客户端挂载诊断；
-  - 通过宿主 `sessionController.create` + `prompt` 创建任务并发送首条消息（与 Web UI
-    「新建会话」同一条路径），不绕过 DSH 的授权与工具策略；
-  - 注册 `deepseek_share_import` 工具。
-- **Client 半**（`client.js`）
-  - 以官方单槽位 `priority: -1` 覆盖 `sidebar.brand.mark` / `sidebar.brand.name`，实现品牌区
-    模式开关（内嵌官方 MIT 授权的鲸鱼与字形路径，见 `THIRD_PARTY_NOTICES.md`）；
-  - 用官方 `ctx.sidebarRight` 打开/聚焦/收起全屏浏览器页签（自建 webview 被官方 guest
-    lease 管控，因此走官方页签）；
-  - 聊天页悬浮条通过官方内嵌浏览器 `executeJavaScript` 分段读取当前对话；
-  - 所有状态有跨模块副本的共享单例，避免插件重载后点击与已挂载组件不同步。
+架构与不变量以代码和 `test/repo.test.mjs` 为准：Host 半抓取公开分享并创建任务，
+Client 半用官方右侧栏浏览器承载网页对话；具体实现见 `index.js` / `client.js` 的注释与测试。
 
 ## 隐私与安全
 
@@ -149,13 +128,12 @@ ChatGPT / Codex 这类产品里，"聊天"和"干活"是同一个工作台的两
 ## 开发与测试
 
 ```bash
-npm test            # 34 个离线单测（node:test，无依赖）
+npm test            # 离线单测（node:test，无依赖）
 npm run test:live   # 可选：真实联网冒烟，需传入分享链接
 ```
 
-- Node 22+；`--test` 的位置参数支持 glob（脚本用引号防止 shell 展开），因此测试命令写作 `node --test "test/*.test.mjs"`。
-- 目录说明与贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-- 验证清单见 [docs/verification.md](docs/verification.md)。
+- 贡献流程、目录说明与 Node 版本要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 手工 UI 验证清单见 [docs/verification.md](docs/verification.md)。
 
 ## English summary
 

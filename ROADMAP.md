@@ -12,7 +12,7 @@
 - [x] 聊天页悬浮条：抓取当前对话 → 新建 DSH 任务 → 自动跳转
 - [x] 分享链接 / 粘贴正文导入任务（剪贴板自动读取、预览、一键创建）
 - [x] `deepseek_share_import` Agent 工具
-- [x] 34 个离线单测 + GitHub Actions CI
+- [x] 离线单测 + GitHub Actions CI
 - [x] 官方品牌图形内嵌（MIT 归属见 THIRD_PARTY_NOTICES.md）与合成测试 fixture
 - [x] 客户端挂载诊断端点（用于无点击环境验证）
 
@@ -58,3 +58,4 @@
 - 自动化登录、保存或上传 DeepSeek 账号凭据
 - 抓取与当前交接无关的个人数据
 - 绕过 DeepSeek 服务条款或风控
+
